@@ -21,6 +21,16 @@
    */
   var player = null, ready = false, pending = null;
   var isList = false, ids = [], idx = 0, lastVid = '', fetchTimer = null;
+  // Phụ đề: app truyền ?cc=1 (bật) hoặc ?cc=0 (tắt) trên URL của trang này
+  var CC = /[?&]cc=1\b/.test(location.search);
+
+  // Bật/tắt phụ đề cho video đang phát (YouTube có thể nhớ lựa chọn cũ, nên đặt lại mỗi video)
+  function applyCaptions() {
+    try {
+      if (CC) { player.loadModule('captions'); player.setOption('captions', 'reload', true); }
+      else player.unloadModule('captions');
+    } catch (e) { /* bỏ qua */ }
+  }
 
   function send(m) { m.kt = 1; try { parent.postMessage(m, '*'); } catch (e) {} }
 
@@ -76,6 +86,7 @@
       var info = videoInfo();
       if (info.videoId && info.videoId !== lastVid) {
         lastVid = info.videoId;
+        applyCaptions();
         info.ev = 'video';
         send(info);
       }
@@ -126,7 +137,7 @@
   window.onYouTubeIframeAPIReady = function () {
     var vars = {
       autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1,
-      playsinline: 1, iv_load_policy: 3, cc_load_policy: 0
+      playsinline: 1, iv_load_policy: 3, cc_load_policy: CC ? 1 : 0, cc_lang_pref: 'vi'
     };
     if (/^https?:/.test(location.protocol)) vars.origin = location.origin;
     player = new YT.Player('p', {
