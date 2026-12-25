@@ -1,0 +1,690 @@
+{
+  "version": 1,
+  "title": "Kênh và playlist cho bé 4–5 tuổi",
+  "description": "Chuyển từ youtube_kenh_playlist_be_4_5_tuoi.txt. Mỗi kênh dùng playlist \"video mới tải lên\" của kênh (list=UU...); app lấy tối đa 25 video mỗi playlist và tự bỏ Shorts. Ngôn ngữ chủ yếu tiếng Anh.",
+  "topics": [
+    {
+      "id": "cars",
+      "name": "Ô tô – phương tiện",
+      "icon": "🚗"
+    },
+    {
+      "id": "shapes",
+      "name": "Hình học – màu sắc",
+      "icon": "🔷"
+    },
+    {
+      "id": "math",
+      "name": "Toán – logic",
+      "icon": "🔢"
+    },
+    {
+      "id": "science",
+      "name": "Khoa học – khám phá",
+      "icon": "🔬"
+    },
+    {
+      "id": "english",
+      "name": "Tiếng Anh – chữ cái",
+      "icon": "🔤"
+    },
+    {
+      "id": "art",
+      "name": "Vẽ – sáng tạo",
+      "icon": "🎨"
+    }
+  ],
+  "items": [
+    {
+      "id": "leo-the-truck",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU6COuR-qwl4HJZWcA4ejLsQ",
+      "title": "Leo the Truck",
+      "channel": "Leo the Truck",
+      "topics": [
+        "cars",
+        "shapes"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Xe tải, xe công trình, lắp ráp, màu sắc, hình dạng, giải quyết nhiệm vụ.",
+      "channelUrl": "https://www.youtube.com/@LeoTheTruck",
+      "featured": true
+    },
+    {
+      "id": "gecko-chon-loc",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=PLSjUhxzbatBg5qRzSuTTpAjj1NDcdm9c1",
+      "title": "Gecko's Garage – tập chọn lọc",
+      "channel": "Gecko's Garage",
+      "topics": [
+        "cars"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Sửa xe, xe cứu hộ, xe tải, nhận biết bộ phận phương tiện.",
+      "channelUrl": "https://www.youtube.com/@GeckosGarage",
+      "featured": true
+    },
+    {
+      "id": "gecko-dem-xe",
+      "type": "single",
+      "source": "youtube",
+      "url": "https://www.youtube.com/watch?v=xL0i8ufQRu4",
+      "title": "Đếm phương tiện cùng Gecko",
+      "channel": "Gecko's Garage",
+      "topics": [
+        "cars",
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Video đếm phương tiện.",
+      "featured": true
+    },
+    {
+      "id": "gecko-moi",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=PLSjUhxzbatBjnlazCgizW-xhIvqIbTLOu",
+      "title": "Gecko's Garage – tập mới",
+      "channel": "Gecko's Garage",
+      "topics": [
+        "cars"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Các tập mới của Gecko's Garage.",
+      "channelUrl": "https://www.youtube.com/@GeckosGarage"
+    },
+    {
+      "id": "tayo",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU9CsZoTaHZqZjnNZv7v3T1g",
+      "title": "Tayo the Little Bus",
+      "channel": "Tayo the Little Bus",
+      "topics": [
+        "cars"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Xe buýt, phương tiện giao thông, quy tắc an toàn, tình bạn.",
+      "channelUrl": "https://www.youtube.com/@Tayo"
+    },
+    {
+      "id": "blippi",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU5PYHgAzJ1wLEidB58SK6Xw",
+      "title": "Blippi",
+      "channel": "Blippi",
+      "topics": [
+        "cars",
+        "science"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Khám phá xe thật, máy xúc, xe cứu hỏa, xe công trình, từ vựng.",
+      "channelUrl": "https://www.youtube.com/@Blippi"
+    },
+    {
+      "id": "twenty-trucks",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUslJxr8-nmxGaobFGGTFDbA",
+      "title": "Twenty Trucks",
+      "channel": "Twenty Trucks",
+      "topics": [
+        "cars"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Tên gọi và công dụng xe: xe ben, xe trộn bê tông, xe cứu hộ; nhiều bài hát.",
+      "channelUrl": "https://www.youtube.com/@TwentyTrucks"
+    },
+    {
+      "id": "helper-cars",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUim2rLdMxu8DOATxM8bCrkw",
+      "title": "Helper Cars",
+      "channel": "Helper Cars",
+      "topics": [
+        "cars"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Xe cứu hộ, xe công trình, tình huống giúp đỡ và giải quyết vấn đề.",
+      "channelUrl": "https://www.youtube.com/channel/UCim2rLdMxu8DOATxM8bCrkw"
+    },
+    {
+      "id": "organic-learning",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUbYUa_MhIQFoS1i0xaNDjTQ",
+      "title": "Organic Learning",
+      "channel": "Organic Learning",
+      "topics": [
+        "cars",
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Xe đồ chơi Hot Wheels/Matchbox, màu sắc, đếm, phân loại.",
+      "channelUrl": "https://www.youtube.com/channel/UCbYUa_MhIQFoS1i0xaNDjTQ"
+    },
+    {
+      "id": "speedie-didi",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUeT_ul1sHOQ5RpVaLIRCluA",
+      "title": "Speedie DiDi",
+      "channel": "Speedie DiDi",
+      "topics": [
+        "cars"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Xe đồ chơi, xe công trình, màu sắc, số đếm. Nên chọn video cụ thể.",
+      "channelUrl": "https://www.youtube.com/@SpeedieDiDi"
+    },
+    {
+      "id": "genevieve",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUK5Q72Uyo73uRPk8PmM2A3w",
+      "title": "Genevieve's Playhouse",
+      "channel": "Genevieve's Playhouse",
+      "topics": [
+        "cars",
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Đồ chơi xe, phân loại, màu sắc, số đếm; giải trí kết hợp học.",
+      "channelUrl": "https://www.youtube.com/@GenevievesPlayhouse"
+    },
+    {
+      "id": "little-angel",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUvksjnr7kInzcIjMpJpqF2A",
+      "title": "Little Angel",
+      "channel": "Little Angel",
+      "topics": [
+        "cars",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Bài hát về xe và phương tiện; từ vựng cơ bản.",
+      "channelUrl": "https://www.youtube.com/@LittleAngel"
+    },
+    {
+      "id": "pinkfong",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUcdwLMPsaU2ezNSJU1nFoBQ",
+      "title": "Pinkfong",
+      "channel": "Pinkfong",
+      "topics": [
+        "cars",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Bài hát phương tiện, âm thanh, từ vựng, nhịp điệu.",
+      "channelUrl": "https://www.youtube.com/@Pinkfong"
+    },
+    {
+      "id": "scratch-garden",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU8NFs-VWUsyuq4zaYVVMgCQ",
+      "title": "Scratch Garden",
+      "channel": "Scratch Garden",
+      "topics": [
+        "shapes",
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Hình tròn, vuông, tam giác, mẫu hình, phân loại, màu sắc.",
+      "channelUrl": "https://www.youtube.com/@ScratchGarden",
+      "featured": true
+    },
+    {
+      "id": "kids-picture-show",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUERmUv0brIpW1JEBbEtNGdw",
+      "title": "The Kids' Picture Show",
+      "channel": "The Kids' Picture Show",
+      "topics": [
+        "shapes",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Hình 2D/3D, phương tiện, động vật, từ vựng trực quan.",
+      "channelUrl": "https://www.youtube.com/@TheKidsPictureShow"
+    },
+    {
+      "id": "funexpected",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUC_NdM6rpPiTRW7_IazKbmw",
+      "title": "Funexpected Math",
+      "channel": "Funexpected Math",
+      "topics": [
+        "shapes",
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Hình học, tư duy không gian, quy luật, toán và giải quyết vấn đề.",
+      "channelUrl": "https://www.youtube.com/@FunexpectedMath",
+      "featured": true
+    },
+    {
+      "id": "numberblocks",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUPlwvN0w4qFSP1FllALB92w",
+      "title": "Numberblocks",
+      "channel": "Numberblocks",
+      "topics": [
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Nhận biết số, lượng, cộng trừ trực quan, quy luật số. Nên bắt đầu từ các tập đầu.",
+      "channelUrl": "https://www.youtube.com/@Numberblocks",
+      "featured": true
+    },
+    {
+      "id": "numberjacks",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUWKuiktSh-V3E4ysPU0VC3Q",
+      "title": "Numberjacks",
+      "channel": "Numberjacks",
+      "topics": [
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Toán và giải quyết vấn đề qua câu chuyện; vài tập tình tiết nhanh, nên xem trước.",
+      "channelUrl": "https://www.youtube.com/channel/UCWKuiktSh-V3E4ysPU0VC3Q"
+    },
+    {
+      "id": "khan-kids",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU2ri4rEb8abnNwXvTjg5ARw",
+      "title": "Khan Academy Kids",
+      "channel": "Khan Academy Kids",
+      "topics": [
+        "math",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Toán, đếm, hình dạng, đọc và kỹ năng nền tảng.",
+      "channelUrl": "https://www.youtube.com/channel/UC2ri4rEb8abnNwXvTjg5ARw"
+    },
+    {
+      "id": "jack-hartmann",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUVcQH8A634mauPrGbWs7QlQ",
+      "title": "Jack Hartmann",
+      "channel": "Jack Hartmann Kids Music Channel",
+      "topics": [
+        "math",
+        "shapes"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Học số, hình dạng, mẫu hình qua bài hát và vận động.",
+      "channelUrl": "https://www.youtube.com/@JackHartmann"
+    },
+    {
+      "id": "have-fun-teaching",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU1jhiDqp-jIYR07Ini8Jamw",
+      "title": "Have Fun Teaching",
+      "channel": "Have Fun Teaching",
+      "topics": [
+        "shapes",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Bài hát học số, chữ cái, màu sắc và hình học cơ bản.",
+      "channelUrl": "https://www.youtube.com/@HaveFunTeaching"
+    },
+    {
+      "id": "singing-walrus",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUe1VpF4wS_kdcjyTRSXBcnQ",
+      "title": "The Singing Walrus",
+      "channel": "The Singing Walrus",
+      "topics": [
+        "shapes",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Bài hát về hình dạng, màu sắc, số đếm và từ vựng.",
+      "channelUrl": "https://www.youtube.com/channel/UCe1VpF4wS_kdcjyTRSXBcnQ"
+    },
+    {
+      "id": "busy-beavers",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUbt63GNsB5wet6NO3dmhssA",
+      "title": "Busy Beavers",
+      "channel": "Busy Beavers",
+      "topics": [
+        "shapes",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Màu sắc, hình dạng, số đếm, từ vựng tiếng Anh đơn giản.",
+      "channelUrl": "https://www.youtube.com/channel/UCbt63GNsB5wet6NO3dmhssA"
+    },
+    {
+      "id": "pbs-kids",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUrNnk0wFBnCS1awGjq_ijGQ",
+      "title": "PBS KIDS (Wombats, Peg + Cat, Odd Squad, Sid)",
+      "channel": "PBS KIDS",
+      "topics": [
+        "math",
+        "science"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Work It Out Wombats, Peg + Cat, Odd Squad, Sid the Science Kid: tư duy tuần tự, đếm, logic, khoa học. Odd Squad có thể hơi khó với bé 4 tuổi.",
+      "channelUrl": "https://www.youtube.com/@PBSKIDS",
+      "featured": true
+    },
+    {
+      "id": "number-squad",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUDlW341lHwT41J6gIuzlG0Q",
+      "title": "123 Number Squad",
+      "channel": "123 Number Squad",
+      "topics": [
+        "math",
+        "shapes"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Toán mầm non, số, hình dạng và giải quyết vấn đề.",
+      "channelUrl": "https://www.youtube.com/channel/UCDlW341lHwT41J6gIuzlG0Q"
+    },
+    {
+      "id": "counting-paula",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUJrv-CtlM68t7Xvucud833w",
+      "title": "Counting with Paula",
+      "channel": "Counting with Paula",
+      "topics": [
+        "math",
+        "shapes"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Đếm, hình dạng, toán học trong tình huống đời thường.",
+      "channelUrl": "https://www.youtube.com/channel/UCJrv-CtlM68t7Xvucud833w"
+    },
+    {
+      "id": "monster-math",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUha_jVVIHfH-m_pGY8erN7w",
+      "title": "Monster Math Squad",
+      "channel": "Monster Math Squad",
+      "topics": [
+        "math"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Đếm, đo lường, so sánh, mẫu hình và toán học qua phiêu lưu.",
+      "channelUrl": "https://www.youtube.com/channel/UCha_jVVIHfH-m_pGY8erN7w"
+    },
+    {
+      "id": "scishow-kids",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UURFIPG2u1DxKLNuE3y2SjHA",
+      "title": "SciShow Kids",
+      "channel": "SciShow Kids",
+      "topics": [
+        "science"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Khoa học tự nhiên, động vật, thời tiết, cơ thể, câu hỏi \"vì sao\". Nên chọn video ngắn.",
+      "channelUrl": "https://www.youtube.com/@SciShowKids",
+      "featured": true
+    },
+    {
+      "id": "natgeo-kids",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUXVCgDuD_QCkI7gTKU7-tpg",
+      "title": "Nat Geo Kids",
+      "channel": "Nat Geo Kids",
+      "topics": [
+        "science"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Động vật, thiên nhiên, thế giới thực; nên chọn video nhẹ nhàng.",
+      "channelUrl": "https://www.youtube.com/@NatGeoKids"
+    },
+    {
+      "id": "sesame-street",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUoookXUzPciGrEZEXmh4Jjg",
+      "title": "Sesame Street",
+      "channel": "Sesame Street",
+      "topics": [
+        "science",
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Cảm xúc, kỹ năng xã hội, số, chữ, từ vựng.",
+      "channelUrl": "https://www.youtube.com/@SesameStreet",
+      "featured": true
+    },
+    {
+      "id": "super-simple-songs",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UULsooMJoIpl_7ux2jvdPB-Q",
+      "title": "Super Simple Songs",
+      "channel": "Super Simple Songs",
+      "topics": [
+        "english",
+        "shapes"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Bài hát tiếng Anh chậm, rõ: màu sắc, hình dạng, số đếm, thói quen.",
+      "channelUrl": "https://www.youtube.com/@SuperSimpleSongs"
+    },
+    {
+      "id": "alphablocks",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU_qs3c0ehDvZkbiEbOj6Drg",
+      "title": "Alphablocks",
+      "channel": "Alphablocks",
+      "topics": [
+        "english"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Nhận biết chữ cái và ghép âm tiếng Anh.",
+      "channelUrl": "https://www.youtube.com/channel/UC_qs3c0ehDvZkbiEbOj6Drg"
+    },
+    {
+      "id": "cbeebies",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU0fXNmjDoC7ckPyT6qM8Urw",
+      "title": "CBeebies",
+      "channel": "CBeebies",
+      "topics": [
+        "science"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Chương trình thiếu nhi BBC: kỹ năng xã hội, khám phá và học tập.",
+      "channelUrl": "https://www.youtube.com/@CBeebies"
+    },
+    {
+      "id": "peekaboo-binocs",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUxlJ45KjG4XVcQ_hd8j227A",
+      "title": "Peekaboo Kidz – Dr. Binocs",
+      "channel": "Peekaboo Kidz",
+      "topics": [
+        "science"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "The Dr. Binocs Show: giải thích khoa học bằng hoạt hình; cơ thể, thiên nhiên, câu hỏi \"tại sao\". Chọn chủ đề đơn giản.",
+      "channelUrl": "https://www.youtube.com/channel/UCxlJ45KjG4XVcQ_hd8j227A"
+    },
+    {
+      "id": "free-school",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UUebMFnw6WxozGmqGekJHOJg",
+      "title": "Free School",
+      "channel": "Free School",
+      "topics": [
+        "science",
+        "art"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Động vật, thiên nhiên, nghệ thuật, khoa học, kiến thức phổ thông.",
+      "channelUrl": "https://www.youtube.com/@FreeSchool"
+    },
+    {
+      "id": "art-for-kids-hub",
+      "type": "playlist",
+      "source": "youtube",
+      "url": "https://www.youtube.com/playlist?list=UU5XMF3Inoi8R9nSI8ChOsdQ",
+      "title": "Art for Kids Hub",
+      "channel": "Art for Kids Hub",
+      "topics": [
+        "art",
+        "shapes"
+      ],
+      "ageMin": 4,
+      "ageMax": 5,
+      "language": "en",
+      "note": "Vẽ theo bước (có vẽ xe), quan sát hình dạng, phối hợp tay-mắt.",
+      "channelUrl": "https://www.youtube.com/@ArtforKidsHub"
+    }
+  ],
+  "notConverted": [
+    {
+      "name": "Gecko's Real Vehicles",
+      "reason": "Không có kênh riêng; nội dung nằm trong kênh Gecko's Garage (đã có)."
+    },
+    {
+      "name": "Emily's Wonder Lab",
+      "reason": "Chương trình của Netflix, không có kênh YouTube chính thức."
+    },
+    {
+      "name": "Mục E – các link tìm kiếm theo chủ đề",
+      "reason": "Là trang kết quả tìm kiếm, không phải playlist. Sau này server/cộng đồng chọn video cụ thể để thêm.",
+      "searches": [
+        "preschool cars and trucks educational videos",
+        "construction vehicles for kids educational playlist",
+        "fire truck ambulance police car for preschool",
+        "vehicle names and sounds for kids",
+        "toy cars counting colors for kids",
+        "2D shapes for preschoolers playlist",
+        "3D shapes for preschoolers playlist",
+        "spatial reasoning for preschoolers",
+        "patterns and sequences for preschoolers",
+        "sorting and classifying for preschoolers",
+        "counting 1 to 20 preschool playlist",
+        "addition for preschoolers visual",
+        "preschool logic puzzles for kids",
+        "problem solving for preschoolers",
+        "memory games and matching for preschoolers",
+        "easy science for preschoolers",
+        "how things work for kids preschool",
+        "machines and simple mechanisms for kids",
+        "animals nature for preschoolers"
+      ]
+    }
+  ],
+  "tips": [
+    "Chọn video ngắn khoảng 5–15 phút.",
+    "Xem cùng bé khi có thể, dừng lại hỏi \"Con đoán chuyện gì xảy ra tiếp?\".",
+    "Kết nối với đồ vật thật: đếm bánh xe, tìm hình tròn/vuông, phân loại xe.",
+    "Chọn 5–8 kênh hợp sở thích, theo dõi chất lượng nội dung."
+  ],
+  "sources": [
+    "https://www.commonsensemedia.org/articles/youtube-kids-channels-for-early-learning",
+    "https://funexpectedapps.com/blog-posts/best-youtube-math-channels-for-kids-by-age"
+  ]
+}

@@ -23,12 +23,31 @@
   var isList = false, ids = [], idx = 0, lastVid = '', fetchTimer = null;
   // Phụ đề: app truyền ?cc=1 (bật) hoặc ?cc=0 (tắt) trên URL của trang này
   var CC = /[?&]cc=1\b/.test(location.search);
+  // Ngôn ngữ phụ đề: ?cl=vi (mặc định tiếng Việt)
+  var LANG = (location.search.match(/[?&]cl=([a-zA-Z-]+)/) || [])[1] || 'vi';
+  var ccTries = 0; // số lần chỉnh phụ đề cho video hiện tại (tránh lặp vô hạn với onApiChange)
 
-  // Bật/tắt phụ đề cho video đang phát (YouTube có thể nhớ lựa chọn cũ, nên đặt lại mỗi video)
+  // Chọn đúng ngôn ngữ; video không có thì nhờ YouTube dịch tự động sang ngôn ngữ đó
+  function pickLang() {
+    var list = player.getOption('captions', 'tracklist') || [];
+    if (!list.length) return;
+    var t = null;
+    for (var i = 0; i < list.length; i++) if ((list[i].languageCode || '').indexOf(LANG) === 0) { t = list[i]; break; }
+    if (t) player.setOption('captions', 'track', { languageCode: t.languageCode });
+    else player.setOption('captions', 'track', { languageCode: list[0].languageCode, translationLanguage: { languageCode: LANG } });
+  }
+
+  // Bật/tắt phụ đề cho video đang phát. YouTube có thể tự bật phụ đề theo video hoặc lựa chọn cũ,
+  // nên khi TẮT thì gỡ cả module phụ đề mỗi khi nó được nạp lại.
   function applyCaptions() {
+    if (ccTries++ > 6) return;
     try {
-      if (CC) { player.loadModule('captions'); player.setOption('captions', 'reload', true); }
-      else player.unloadModule('captions');
+      if (CC) { player.loadModule('captions'); pickLang(); }
+      else {
+        player.setOption('captions', 'track', {});
+        player.unloadModule('captions');
+        player.unloadModule('cc');
+      }
     } catch (e) { /* bỏ qua */ }
   }
 
@@ -86,7 +105,9 @@
       var info = videoInfo();
       if (info.videoId && info.videoId !== lastVid) {
         lastVid = info.videoId;
+        ccTries = 0;
         applyCaptions();
+        setTimeout(applyCaptions, 1500);
         info.ev = 'video';
         send(info);
       }
@@ -137,7 +158,7 @@
   window.onYouTubeIframeAPIReady = function () {
     var vars = {
       autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1,
-      playsinline: 1, iv_load_policy: 3, cc_load_policy: CC ? 1 : 0, cc_lang_pref: 'vi'
+      playsinline: 1, iv_load_policy: 3, cc_load_policy: CC ? 1 : 0, cc_lang_pref: LANG, hl: LANG
     };
     if (/^https?:/.test(location.protocol)) vars.origin = location.origin;
     player = new YT.Player('p', {
@@ -149,6 +170,8 @@
           if (pending) { run(pending); pending = null; }
         },
         onStateChange: onState,
+        // Module phụ đề vừa nạp (YouTube tự bật): áp lại cài đặt bật/tắt + ngôn ngữ
+        onApiChange: function () { applyCaptions(); },
         onError: onErr
       }
     });
