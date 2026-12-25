@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+  Trình phát YouTube của KidsTube. App nhúng trang này trong iframe và điều khiển qua postMessage.
+  Nếu YouTube trên TV báo lỗi 152/153 (thiếu origin khi chạy từ file nội bộ), hãy đưa riêng file này
+  lên một trang https (ví dụ GitHub Pages), rồi điền URL đó vào mục "Trang phát YouTube" trong phần Phụ huynh.
+-->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>KidsTube player</title>
+  <style>html, body, #p { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+(function () {
+  /*
+   * Video lẻ: loadVideoById. Playlist: cuePlaylist chỉ để lấy danh sách ID, rồi tự phát TỪNG video
+   * bằng loadVideoById -> YouTube không tự nhảy bài, hết video thì báo 'ended' và dừng ở đó.
+   */
+  var player = null, ready = false, pending = null;
+  var isList = false, ids = [], idx = 0, lastVid = '', fetchTimer = null;
+
+  function send(m) { m.kt = 1; try { parent.postMessage(m, '*'); } catch (e) {} }
+
+  function videoInfo() {
+    var d = (player && player.getVideoData) ? player.getVideoData() : {};
+    return {
+      videoId: d && d.video_id, title: d && d.title,
+      index: isList ? idx : 0,
+      length: isList ? ids.length : 1
+    };
+  }
+
+  function playIdx(i) {
+    idx = i;
+    lastVid = '';
+    player.loadVideoById(ids[idx]);
+  }
+
+  // Chờ cuePlaylist trả về danh sách ID (tối đa ~10 giây)
+  function waitForPlaylist(startIndex) {
+    var tries = 0;
+    clearInterval(fetchTimer);
+    fetchTimer = setInterval(function () {
+      var list = player.getPlaylist ? player.getPlaylist() : null;
+      if (list && list.length) {
+        clearInterval(fetchTimer);
+        ids = list.slice();
+        playIdx(Math.min(startIndex || 0, ids.length - 1));
+      } else if (++tries > 33) {
+        clearInterval(fetchTimer);
+        send({ ev: 'error', code: 'playlist' });
+      }
+    }, 300);
+  }
+
+  // Chỉ lấy danh sách ID của playlist (không phát) — dùng bởi js/playlists.js trong một iframe ẩn
+  function cueOnly(listId) {
+    clearInterval(fetchTimer);
+    isList = false; ids = [];
+    player.cuePlaylist({ listType: 'playlist', list: listId, index: 0 });
+    var tries = 0;
+    fetchTimer = setInterval(function () {
+      var l = player.getPlaylist ? player.getPlaylist() : null;
+      if (l && l.length) { clearInterval(fetchTimer); send({ ev: 'listIds', listId: listId, ids: l.slice() }); }
+      else if (++tries > 40) { clearInterval(fetchTimer); send({ ev: 'listIds', listId: listId, ids: [] }); }
+    }, 300);
+  }
+
+  function onState(e) {
+    var s = e.data;
+    if (isList && !ids.length) return; // đang lấy danh sách, bỏ qua trạng thái "cued"
+    if (s === 1 || s === 3 || s === -1) {
+      var info = videoInfo();
+      if (info.videoId && info.videoId !== lastVid) {
+        lastVid = info.videoId;
+        info.ev = 'video';
+        send(info);
+      }
+    }
+    send({ ev: 'state', state: s });
+    if (s === 0) send({ ev: 'ended', index: idx, length: isList ? ids.length : 1 });
+  }
+
+  function onErr(e) {
+    // Video lỗi trong playlist: bỏ qua, phát video kế tiếp trong danh sách
+    if (isList && ids.length && idx < ids.length - 1) {
+      send({ ev: 'skip', code: e.data });
+      playIdx(idx + 1);
+      return;
+    }
+    send({ ev: 'error', code: e.data });
+  }
+
+  function run(m) {
+    switch (m.cmd) {
+      case 'load':
+        clearInterval(fetchTimer);
+        lastVid = '';
+        isList = !!m.listId;
+        ids = []; idx = 0;
+        if (isList) {
+          player.cuePlaylist({ listType: 'playlist', list: m.listId, index: 0 });
+          waitForPlaylist(m.index || 0);
+        } else player.loadVideoById(m.videoId);
+        break;
+      case 'play': player.playVideo(); break;
+      case 'pause': player.pauseVideo(); break;
+      case 'stop': clearInterval(fetchTimer); player.stopVideo(); break;
+      case 'replay': player.seekTo(0, true); player.playVideo(); break;
+      case 'listIds': cueOnly(m.listId); break;
+      case 'next': if (isList && idx < ids.length - 1) playIdx(idx + 1); break;
+      case 'prev': if (isList && idx > 0) playIdx(idx - 1); break;
+    }
+  }
+
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || m.kt !== 1 || !m.cmd) return;
+    if (!ready) { if (m.cmd === 'load') pending = m; return; }
+    run(m);
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    var vars = {
+      autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1,
+      playsinline: 1, iv_load_policy: 3, cc_load_policy: 0
+    };
+    if (/^https?:/.test(location.protocol)) vars.origin = location.origin;
+    player = new YT.Player('p', {
+      width: '100%', height: '100%', playerVars: vars,
+      events: {
+        onReady: function () {
+          ready = true;
+          send({ ev: 'ready' });
+          if (pending) { run(pending); pending = null; }
+        },
+        onStateChange: onState,
+        onError: onErr
+      }
+    });
+  };
+
+  setInterval(function () {
+    if (!ready || !player.getCurrentTime) return;
+    send({ ev: 'time', current: player.getCurrentTime() || 0, duration: player.getDuration() || 0, state: player.getPlayerState() });
+  }, 1000);
+
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function () { send({ ev: 'error', code: 'api' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
